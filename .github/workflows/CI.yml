@@ -62,8 +62,11 @@ jobs:
         isort --check-only ./app.py
         echo "Running ruff..."
         ruff check ./app.py
-      continue-on-error: true
-
+      continue-on-error: true 
+      
+    - name: Security scan Python dependencies (Bandit)
+      run: bandit -r app.py -lll
+      
     - name: Wait for PostgreSQL
       run: sleep 10
 
