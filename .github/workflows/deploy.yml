@@ -1,0 +1,11 @@
+name: Deploy
+on:
+  workflow_dispatch:
+jobs:
+  deploy2k8s:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v3
+      - name: Check helm version
+        run: |
+          helm version
