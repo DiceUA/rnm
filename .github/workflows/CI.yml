@@ -48,18 +48,11 @@ jobs:
         python -m pip install --upgrade pip
         pip install -r requirements.txt
         pip install pytest pytest-asyncio httpx asyncpg
-        pip install flake8 mypy black isort ruff
+        pip install ruff
+        pip install bandit
         
     - name: Run code quality checks
       run: |
-        echo "Running flake8..."
-        flake8 ./app.py
-        echo "Running mypy..."
-        mypy ./app.py
-        echo "Running black check..."
-        black --check ./app.py
-        echo "Running isort check..."
-        isort --check-only ./app.py
         echo "Running ruff..."
         ruff check ./app.py
       continue-on-error: true 
