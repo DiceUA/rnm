@@ -48,6 +48,20 @@ jobs:
         python -m pip install --upgrade pip
         pip install -r requirements.txt
         pip install pytest pytest-asyncio httpx asyncpg
+        pip install flake8 mypy black isort ruff
+        
+    - name: Run code quality checks
+      run: |
+        echo "Running flake8..."
+        flake8 app tests
+        echo "Running mypy..."
+        mypy app
+        echo "Running black check..."
+        black --check app tests
+        echo "Running isort check..."
+        isort --check-only app tests
+        echo "Running ruff..."
+        ruff check app tests
 
     - name: Wait for PostgreSQL
       run: sleep 10
