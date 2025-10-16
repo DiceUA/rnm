@@ -12,7 +12,7 @@ jobs:
       - name: Replace Secret and Update it
         working-directory: ./manifests
         run: |
-          sed -i -e 's/REPLACE_ME/${{ secrets.DATABASE_CONNECTION_STRING }}/g' secret.yaml
+          sed -i -e "s|REPLACE_ME|${{ secrets.DATABASE_CONNECTION_STRING }}|g" secret.yaml
           kubectl apply -f secret.yaml
       - name: Install helm chart
         working-directory: ./helm
