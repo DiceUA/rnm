@@ -9,3 +9,12 @@ jobs:
       - name: Check helm version
         run: |
           helm version
+      - name: Replace Secret and Update it
+        working-directory: ./manifests
+        run: |
+          sed -i -e 's/REPLACE_ME/${{ secrets.DATABASE_CONNECTION_STRING }}/g' secret.yaml
+          kubectl apply -f secret.yaml
+      - name: Install helm chart
+        working-directory: ./helm
+        run: |
+          helm upgrade --install rnm rnm -f rnm/values.yaml
