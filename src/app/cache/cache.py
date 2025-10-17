@@ -1,5 +1,4 @@
 import time
-import os
 from collections import defaultdict
 
 # rate limit на API клиентов: 5 запросов в секунду
