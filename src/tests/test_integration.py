@@ -3,28 +3,28 @@ from unittest.mock import patch, AsyncMock
 from httpx import AsyncClient, ASGITransport
 from fastapi.testclient import TestClient
 from app.main import app
-from app.database.pg import init_postgres, close_postgres
+from app.database.pg import init_postgres, close_postgres, get_postgres
 import asyncpg
-
-DATABASE_URL = "postgresql://postgres:123456@192.168.2.17:5432/rickandmorty_test"
 
 @pytest.mark.asyncio
 async def test_drop_table():
-    async with asyncpg.create_pool(DATABASE_URL) as pool:
-        async with pool.acquire() as connection:
-            await connection.execute("DROP TABLE IF EXISTS characters")
-            await connection.execute("""
-                CREATE TABLE characters (
-                    id SERIAL PRIMARY KEY,
-                    rick_id INT UNIQUE,
-                    name TEXT,
-                    species TEXT,
-                    status TEXT,
-                    origin TEXT
-                )
-            """)
-            rows = await connection.fetch(f"SELECT * FROM characters")
-            assert [dict(row) for row in rows] == []
+    await init_postgres()
+    pool = await get_postgres()
+    async with pool.acquire() as connection:
+        await connection.execute("DROP TABLE IF EXISTS characters")
+        await connection.execute("""
+            CREATE TABLE characters (
+                id SERIAL PRIMARY KEY,
+                rick_id INT UNIQUE,
+                name TEXT,
+                species TEXT,
+                status TEXT,
+                origin TEXT
+            )
+        """)
+        rows = await connection.fetch(f"SELECT * FROM characters")
+        assert [dict(row) for row in rows] == []
+    await close_postgres()
     
 
 @pytest.mark.asyncio
