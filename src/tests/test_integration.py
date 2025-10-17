@@ -4,7 +4,6 @@ from httpx import AsyncClient, ASGITransport
 from fastapi.testclient import TestClient
 from app.main import app
 from app.database.pg import init_postgres, close_postgres, get_postgres
-import asyncpg
 
 @pytest.mark.asyncio
 async def test_drop_table():
