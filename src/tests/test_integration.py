@@ -39,8 +39,6 @@ async def test_sync_and_characters():
             "info": {"next": None}
         }
     
-
-    # Мокаем fetch_characters и save_characters
     with patch("app.router.rnm_router.fetch_characters", side_effect=fake_fetch_characters), \
          patch("app.router.rnm_router.save_characters", new_callable=AsyncMock) as mock_save:
 
@@ -50,19 +48,13 @@ async def test_sync_and_characters():
             response = await ac.post("/sync")
             assert response.status_code == 200
 
-        # with TestClient(app=app) as client:
-        #     resp = client.post("/sync")
-        #     assert resp.status_code == 200
-            
-
-        # Проверяем, что save_characters вызвался
+        # Check save_characters invoked
         assert mock_save.called, "save_characters was not called"
 
-        # Проверяем, что передали только персонажей с Earth
         args, kwargs = mock_save.call_args
         characters_passed = args[0]
-        # Проверяем, что хотя бы один персонаж с Earth
+        # Check if any from Earth
         assert any("Earth" in c["origin"]["name"] for c in characters_passed)
-        # Проверяем, что Rick присутствует
+        # Is Rick here?
         assert any(c["name"] == "Rick" for c in characters_passed)
     await close_postgres()
