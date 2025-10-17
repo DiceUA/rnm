@@ -58,14 +58,14 @@ jobs:
       run: |
         export DATABASE_URL=postgresql://postgres:password@localhost:5433/rickandmorty_test
         export POD_NAME=TEST
-        pytest test_app.py -v
+        pytest tests/test_app.py -v
 
     - name: Run integration tests
       working-directory: ./src
       run: |
         export DATABASE_URL=postgresql://postgres:password@localhost:5433/rickandmorty_test
         export POD_NAME=TEST
-        pytest test_integration.py -v
+        pytest tests/test_integration.py -v
     - name: Docker Login
       uses: docker/login-action@v3
       with:
