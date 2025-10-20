@@ -1,4 +1,6 @@
 # rnm
+![Untitled Diagram](https://github.com/user-attachments/assets/0e68bff8-c41a-4171-b350-678e3bb0b52d)
+
 1. Setup K3S cluster on dedicated VM
     curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="--disable=traefik" sh -
     sudo cat /etc/rancher/k3s/config.yaml > .kube/config
