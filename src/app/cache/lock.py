@@ -1,21 +1,6 @@
-# import asyncio
-
-# sync_lock = asyncio.Lock()
-
-# async def acquire_lock():
-#     if sync_lock.locked():
-#         raise RuntimeError("Sync is already running")
-#     await sync_lock.acquire()
-
-# def release_lock():
-#     if sync_lock.locked():
-#         sync_lock.release()
-# advisory_lock.py
 import asyncio
-import logging
+from app.logger import logger
 from typing import Optional
-
-logger = logging.getLogger(__name__)
 
 class AdvisoryLock:
     """

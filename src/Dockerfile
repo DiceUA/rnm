@@ -9,4 +9,4 @@ COPY . .
 
 ENV DATABASE_URL=postgresql://postgres:password@db:5432/rickmorty
 
-ENTRYPOINT ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
+ENTRYPOINT ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
