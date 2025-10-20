@@ -1,7 +1,7 @@
 import time
 from collections import defaultdict
 
-# rate limit на API клиентов: 5 запросов в секунду
+
 client_calls = defaultdict(list)
 
 def check_rate_limit(client_ip: str, rate_limit: int = 5):
